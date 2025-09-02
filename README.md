@@ -1,9 +1,27 @@
 # Ruby Client Example
 
-This directory contains a minimal Ruby client for creating Kuberhealthy external checks.
-The script reads the `KH_REPORTING_URL` and `KH_RUN_UUID` environment variables that
-Kuberhealthy sets on checker pods and uses them to report status back to the
-Kuberhealthy service.
+This repository contains a minimal Ruby client for creating Kuberhealthy external checks. The reusable client library is packaged as the `kuberhealthy-client` gem.
+
+## Installing the client library
+
+Add the gem to your application. When using Bundler, reference GitHub Packages:
+
+```ruby
+source 'https://rubygems.pkg.github.com/OWNER' do
+  gem 'kuberhealthy-client'
+end
+```
+
+Replace `OWNER` with the GitHub organization or user that hosts this repository.
+
+In your check script:
+
+```ruby
+require 'kuberhealthy/client'
+
+# perform check logic...
+Kuberhealthy::Client.report_success
+```
 
 ## Using this example
 
